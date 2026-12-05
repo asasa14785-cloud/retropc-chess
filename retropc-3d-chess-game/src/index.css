@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Oxidised beige ABS, the case the whole page is moulded from --- */
+  --color-abs-50: #f2ecdc;
+  --color-abs-100: #e2dac4;
+  --color-abs-200: #c9bfa6;
+  --color-abs-300: #a99c7f;
+  --color-abs-400: #8e846b;
+  --color-abs-500: #6e654f;
+  --color-abs-700: #453f31;
+  --color-abs-900: #2a2620;
+
+  /* --- P1 phosphor --- */
+  --color-phos: #4fe07a;
+  --color-phos-dim: #236136;
+  --color-phos-deep: #14361f;
+
+  /* --- Warning vermilion / indicator amber --- */
+  --color-warn: #bf3a20;
+  --color-amber: #b5761c;
+
+  --color-ink: #1b2019;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --text-silk: 0.625rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #c9bfa6;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ---------- The case surface: pebble-grain ABS + moulded vignette ---------- */
+.case-surface {
+  background-color: #c9bfa6;
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 235, 0.5) 0%, rgba(255, 250, 235, 0) 62%),
+    radial-gradient(130% 110% at 50% 115%, rgba(42, 38, 32, 0.32) 0%, rgba(42, 38, 32, 0) 58%),
+    url("./assets/abs-grain.svg");
+  background-size: auto, auto, 180px 180px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+/* Silkscreened legend — the typographic detail that carries the whole UI */
+.silk {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-silk);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.silk-lg {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Moulded panel: a recessed well in the plastic */
+.well {
+  background: linear-gradient(180deg, rgba(90, 82, 63, 0.34), rgba(90, 82, 63, 0.1));
+  box-shadow:
+    inset 0 2px 0 rgba(58, 52, 39, 0.5),
+    inset 0 -1px 0 rgba(255, 251, 238, 0.42),
+    0 1px 0 rgba(255, 251, 238, 0.3);
+}
+
+.raised {
+  background: linear-gradient(180deg, #ddd4bc 0%, #c4b99e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 242, 0.75),
+    inset 0 -1px 0 rgba(88, 80, 61, 0.35),
+    0 2px 0 rgba(88, 80, 61, 0.22);
+}
+
+/* Screw-head detail, drawn with conic gradients */
+.screw {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background:
+    conic-gradient(from 210deg, #b7ab8d, #efe8d4 22%, #9c9074 55%, #e6ddc6 78%, #b7ab8d),
+    #c9bfa6;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 1px 2px rgba(60, 54, 40, 0.45);
+  position: relative;
+}
+.screw::after {
+  content: "";
+  position: absolute;
+  inset: 3px 1.5px;
+  border-top: 1.5px solid rgba(72, 65, 48, 0.55);
+  transform: rotate(28deg);
+}
+
+/* CRT well: the recessed screen housing the 3D board */
+.crt {
+  background: #0c0e0b;
+  box-shadow:
+    inset 0 0 0 2px rgba(58, 52, 39, 0.9),
+    inset 0 0 44px rgba(0, 0, 0, 0.85),
+    0 2px 0 rgba(255, 251, 238, 0.32),
+    0 18px 46px rgba(52, 46, 33, 0.36);
+}
+
+/* Scanline / phosphor overlay for the viewport */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(79, 224, 122, 0.055) 0px,
+    rgba(79, 224, 122, 0.055) 1px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 0, 0, 0) 3px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+
+.vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(115% 105% at 50% 45%, rgba(0, 0, 0, 0) 52%, rgba(6, 8, 5, 0.62) 100%);
+}
+
+.hairline {
+  border-color: rgba(90, 82, 63, 0.32);
+}
+
+/* Scrollbars, styled as a moulded track */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #8e846b rgba(169, 156, 127, 0.25);
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: rgba(120, 110, 86, 0.16);
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #8e846b;
+  border-radius: 0;
+  border: 2px solid rgba(120, 110, 86, 0.16);
+}
+
+/* Focus ring — square, like a screen cursor */
+button:focus-visible,
+[role="button"]:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2e7a46;
+  outline-offset: 2px;
+}
+
+@keyframes flicker-on {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.004);
+    filter: brightness(6);
+  }
+  22% {
+    opacity: 1;
+    transform: scaleY(0.02);
+    filter: brightness(4);
+  }
+  38% {
+    opacity: 0.55;
+    transform: scaleY(1);
+    filter: brightness(1.6);
+  }
+  46% {
+    opacity: 1;
+    filter: brightness(0.8);
+  }
+  60% {
+    opacity: 0.72;
+    filter: brightness(1.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+}
+.crt-on {
+  animation: flicker-on 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(560%);
+    opacity: 0;
+  }
+}
+.sweep {
+  animation: sweep 1500ms cubic-bezier(0.4, 0, 0.2, 1) 1 both;
+}
+
+@keyframes lamp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px 1px currentColor;
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 3px 0 currentColor;
+  }
+}
+.lamp-pulse {
+  animation: lamp-pulse 1100ms ease-in-out infinite;
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

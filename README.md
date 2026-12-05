@@ -23,3 +23,17 @@ scene.add(gltf.scene);
 
 الملف أكبر من 50 MiB، لذا ينصح باستخدام Git LFS عند إضافة تعديلات مستقبلية كبيرة،
 أو تحميله مباشرة من صفحة الملف عبر زر **Download**.
+
+## اللعبة الكاملة
+
+داخل مجلد [`retropc-3d-chess-game/`](retropc-3d-chess-game/) توجد لعبة شطرنج ثلاثية
+الأبعاد كاملة وقابلة للعب مبنية على هذا الموديل (React + Vite + Three.js + chess.js):
+
+```bash
+cd retropc-3d-chess-game
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # نسخة واحدة مستقلة dist/index.html
+```
+
+التفاصيل الكاملة في [README اللعبة](retropc-3d-chess-game/README.md).
